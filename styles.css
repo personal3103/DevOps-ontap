@@ -541,6 +541,10 @@ pre code {
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-block-start: 1rem;
+  max-block-size: 148px;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-gutter: stable;
 }
 
 .dot-btn {

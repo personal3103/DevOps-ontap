@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ôn tập DevOps Tổng Quát | Thẻ lật học nhanh</title>
+  <title>Ôn tập Fullstack, DevOps &amp; AI | Thẻ lật học nhanh</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -13,11 +13,11 @@
   <header class="site-header">
     <div class="container header-row">
       <div class="brand">
-        <h1>Ôn tập DevOps Tổng Quát</h1>
-        <p>Git • Docker • Docker Compose • Nginx Proxy • CI/CD &amp; Debug</p>
+        <h1>Ôn tập DevOps • Fullstack • AI</h1>
+        <p>Git &amp; Linux • Docker &amp; CI/CD • React • Spring Boot • MySQL • Prompt &amp; AI</p>
       </div>
       <div class="header-actions">
-        <button type="button" id="open-ref-btn">Sổ tay tra cứu lệnh</button>
+        <button type="button" id="open-ref-btn">Sổ tay tra cứu nhanh</button>
       </div>
     </div>
   </header>
@@ -106,7 +106,7 @@
           </div>
         </div>
 
-        <div class="card-dots" id="card-dots" aria-label="Chuyển nhanh đến thẻ"></div>
+        <div class="card-dots" id="card-dots" aria-label="Chuyển nhanh đến thẻ" tabindex="0"></div>
       </section>
 
       <!-- List / Cheatsheet Mode -->
@@ -121,15 +121,15 @@
     </div>
   </footer>
 
-  <!-- General DevOps Reference Dialog -->
+  <!-- General Reference Dialog -->
   <dialog id="ref-dialog" aria-labelledby="ref-dialog-title">
     <div class="dialog-head">
-      <h2 id="ref-dialog-title">Sổ tay tra cứu lệnh DevOps</h2>
+      <h2 id="ref-dialog-title">Sổ tay tra cứu nhanh</h2>
       <button type="button" id="close-ref-btn">Đóng</button>
     </div>
     <div class="dialog-body">
-      <h3>1. Git Workflow &amp; Xử lý lịch sử</h3>
-      <div class="table-scroll" role="region" aria-label="Bảng lệnh Git" tabindex="0">
+      <h3>1. Git &amp; Linux / VPS</h3>
+      <div class="table-scroll" role="region" aria-label="Bảng lệnh Git và Linux" tabindex="0">
         <table>
           <thead>
             <tr>
@@ -139,28 +139,28 @@
           </thead>
           <tbody>
             <tr>
-              <td>Xem cây lịch sử tất cả nhánh</td>
-              <td><code>git log --oneline --graph --all</code></td>
+              <td>Xem cây lịch sử &amp; gộp nhánh</td>
+              <td><code>git log --oneline --graph --all</code> / <code>git merge --no-ff &lt;nhánh&gt;</code></td>
             </tr>
             <tr>
-              <td>Gộp nhánh tạo merge commit</td>
-              <td><code>git merge --no-ff &lt;ten-nhanh&gt;</code></td>
+              <td>Hoàn tác an toàn / gỡ file nhạy cảm</td>
+              <td><code>git revert &lt;hash&gt;</code> / <code>git rm --cached .env</code></td>
             </tr>
             <tr>
-              <td>Hoàn tác commit đã push an toàn</td>
-              <td><code>git revert &lt;commit-hash&gt;</code></td>
-            </tr>
-            <tr>
-              <td>Gỡ theo dõi file nhưng giữ trên máy</td>
-              <td><code>git rm --cached &lt;ten-tep&gt;</code></td>
-            </tr>
-            <tr>
-              <td>Cấp quyền chạy script lưu vào Git</td>
+              <td>Cấp quyền thực thi lưu vào Git</td>
               <td><code>git update-index --chmod=+x &lt;script&gt;</code></td>
             </tr>
             <tr>
-              <td>Tạo &amp; đẩy annotated tag</td>
-              <td><code>git tag -a v1.0.0 -m "Release" &amp;&amp; git push origin v1.0.0</code></td>
+              <td>Kiểm tra IP, route, cổng mở Linux</td>
+              <td><code>ip -brief a</code> / <code>ip route</code> / <code>ss -ltnp</code></td>
+            </tr>
+            <tr>
+              <td>Kiểm tra RAM thật còn trống &amp; ổ đĩa</td>
+              <td><code>free -h</code> (cột <code>available</code>) / <code>df -h</code></td>
+            </tr>
+            <tr>
+              <td>Bật tường lửa UFW an toàn (mở SSH trước!)</td>
+              <td><code>ufw allow OpenSSH &amp;&amp; ufw allow 'Nginx Full' &amp;&amp; ufw enable</code></td>
             </tr>
           </tbody>
         </table>
@@ -177,40 +177,62 @@
           </thead>
           <tbody>
             <tr>
-              <td>Build image &amp; xem dung lượng</td>
+              <td>Build &amp; kiểm tra dung lượng image</td>
               <td><code>docker build -t my-app ./app &amp;&amp; docker images</code></td>
             </tr>
             <tr>
-              <td>Xem log, cổng, mount, restart, health</td>
-              <td><code>docker logs -f &lt;ten&gt;</code> / <code>docker inspect &lt;ten&gt;</code></td>
+              <td>Xem log, chi tiết, tài nguyên</td>
+              <td><code>docker logs -f &lt;tên&gt;</code> / <code>docker inspect &lt;tên&gt;</code> / <code>docker stats</code></td>
             </tr>
             <tr>
-              <td>Chạy lệnh bên trong container</td>
-              <td><code>docker exec -it &lt;ten&gt; sh</code></td>
-            </tr>
-            <tr>
-              <td>Khởi chạy Compose (tự build lại)</td>
-              <td><code>docker compose up -d --build</code></td>
-            </tr>
-            <tr>
-              <td>Dừng Compose (giữ volume / xoá volume)</td>
-              <td><code>docker compose down</code> / <code>docker compose down -v</code></td>
-            </tr>
-            <tr>
-              <td>Xem RAM/CPU các container</td>
-              <td><code>docker stats --no-stream</code></td>
+              <td>Khởi chạy / dừng Compose</td>
+              <td><code>docker compose up -d --build</code> / <code>docker compose down</code> (thêm <code>-v</code> nếu xoá volume)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. Quy trình 5 bước Debug hệ thống Container</h3>
+      <h3>3. Khung viết Prompt &amp; Kiểm chứng AI</h3>
+      <div class="table-scroll" role="region" aria-label="Khung viết Prompt chuẩn" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Thành phần</th>
+              <th scope="col">Mục đích</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Role</strong> (Vai trò)</td>
+              <td>Định vị chuyên môn AI (VD: Senior Spring Boot / Security Reviewer).</td>
+            </tr>
+            <tr>
+              <td><strong>Context</strong> (Ngữ cảnh)</td>
+              <td>Stack công nghệ, phiên bản, ràng buộc hệ thống, đoạn log/code thực tế.</td>
+            </tr>
+            <tr>
+              <td><strong>Task / Goal</strong> (Mục tiêu)</td>
+              <td>Yêu cầu cụ thể cần giải quyết (chia nhỏ nếu bài toán lớn).</td>
+            </tr>
+            <tr>
+              <td><strong>Constraints</strong> (Ràng buộc)</td>
+              <td>Điều không được làm, tiêu chuẩn bảo mật, giới hạn độ dài, thư viện cho phép.</td>
+            </tr>
+            <tr>
+              <td><strong>Output Format</strong> (Định dạng)</td>
+              <td>JSON schema, bảng so sánh, diff code hoặc từng bước kiểm chứng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. Quy trình 5 bước Debug hệ thống Container / API</h3>
       <ol class="ref-steps">
         <li><strong>Trạng thái tổng quan:</strong> Chạy <code>docker compose ps</code> xem service nào <code>Exited</code>, <code>Restarting</code> hay <code>unhealthy</code>.</li>
-        <li><strong>Đọc log tầng lỗi trước:</strong> Kiểm tra từ tầng thấp lên cao (DB &rarr; Backend &rarr; Proxy) bằng <code>docker compose logs &lt;service&gt;</code>.</li>
-        <li><strong>Kiểm tra biến môi trường &amp; cổng:</strong> So sánh tên biến trong <code>.env</code> với Compose; dùng <code>ss -ltnp</code> xem tiến trình chiếm cổng host.</li>
-        <li><strong>Kiểm tra kết nối nội bộ:</strong> Từ container proxy/app gọi thử sang service đích (<code>wget</code> / <code>nc</code> / <code>pg_isready</code>) bằng <em>tên service</em>, không dùng <code>localhost</code>.</li>
-        <li><strong>Test khởi động sạch:</strong> Chạy <code>docker compose down -v &amp;&amp; docker compose up -d --build</code> để chắc chắn hệ thống lên ổn định ngay từ volume trống.</li>
+        <li><strong>Đọc log từ tầng thấp lên cao:</strong> MySQL/Postgres &rarr; Spring Boot API &rarr; Nginx Proxy &rarr; React Browser Network/Console.</li>
+        <li><strong>Kiểm tra cấu hình &amp; cổng:</strong> Chạy <code>docker compose config</code> soi biến <code>.env</code>; dùng <code>ss -ltnp</code> kiểm tra xung đột cổng host.</li>
+        <li><strong>Kiểm tra kết nối nội bộ:</strong> Gọi bằng <em>tên service</em> trong Docker network, tuyệt đối không dùng <code>localhost</code> giữa các container.</li>
+        <li><strong>Test khởi động sạch:</strong> <code>docker compose down -v &amp;&amp; docker compose up -d --build</code> để bảo đảm hệ thống tự lên ổn định trên volume trống.</li>
       </ol>
     </div>
   </dialog>
